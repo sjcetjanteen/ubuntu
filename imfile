@@ -1,5 +1,7 @@
+module(load="imfile")
+
 input(type="imfile"
-      File="/home/cowrie/cowrie/var/log/cowrie/cowrie.log"
+      File="/var/log/cowrie.log"
       Tag="cowrie"
       Severity="info"
       Facility="local0")
