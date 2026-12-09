@@ -1,0 +1,14 @@
+sudo chmod 755 /home/cowrie /home/cowrie/cowrie /home/cowrie/cowrie/var /home/cowrie/cowrie/var/log /home/cowrie/cowrie/var/log/cowrie
+sudo chmod 644 /home/cowrie/cowrie/var/log/cowrie/cowrie.log
+
+sudo tee /etc/rsyslog.d/99-cowrie-siem.conf > /dev/null << 'EOF'
+input(type="imfile"
+      File="/home/cowrie/cowrie/var/log/cowrie/cowrie.log"
+      Tag="cowrie"
+      Severity="info"
+      Facility="local0")
+
+local0.* @127.0.0.1:5141
+EOF
+
+sudo systemctl restart rsyslog
