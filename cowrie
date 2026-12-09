@@ -1,16 +1,15 @@
-sudo cp /home/cowrie/cowrie/var/log/cowrie/cowrie.log /var/log/cowrie.log
-
 sudo tee /etc/rsyslog.d/99-cowrie-siem.conf > /dev/null << 'EOF'
-module(load="imfile" PollingInterval="2")
-
 input(type="imfile"
       File="/var/log/cowrie.log"
       Tag="cowrie"
       Severity="info"
       Facility="local0")
 
-local0.* @127.0.0.1:5141
+local0.* {
+    @127.0.0.1:5141
+    stop
+}
 EOF
 
 sudo systemctl restart rsyslog
-sudo nohup bash -c 'tail -n 0 -F /home/cowrie/cowrie/var/log/cowrie/cowrie.log >> /var/log/cowrie.log' >/dev/null 2>&1 &
+sudo systemctl status rsyslog --no-pager -l
